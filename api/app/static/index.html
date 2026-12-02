@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diagnóstico de hojas de maíz</title>
+<link rel="stylesheet" href="/static/estilo.css">
+</head>
+<body>
+<header>
+  <h1>🌽 Diagnóstico de hojas de maíz</h1>
+  <nav>
+    <button id="tab-diag" class="activa" type="button">Diagnóstico</button>
+    <button id="tab-hist" type="button">Historial</button>
+  </nav>
+  <span id="estado" class="estado" title="Estado del servicio">…</span>
+</header>
+
+<main>
+  <section id="vista-diag">
+    <p class="ayuda">Suba o tome una foto de una hoja. El modelo apoya el diagnóstico, no sustituye la revisión de un técnico agrícola.</p>
+    <label class="subir">
+      <input id="archivo" type="file" accept="image/*">
+      <span>Elegir o tomar una foto</span>
+    </label>
+    <div id="previa" class="previa" hidden>
+      <img id="img-previa" alt="Vista previa de la hoja">
+      <div id="resultado" class="resultado" aria-live="polite"></div>
+    </div>
+    <div id="error" class="error" role="alert" hidden></div>
+  </section>
+
+  <section id="vista-hist" hidden>
+    <form id="filtros" class="filtros">
+      <label>Parcela <select id="f-parcela"><option value="">Todas</option></select></label>
+      <label>Desde <input id="f-desde" type="date"></label>
+      <label>Hasta <input id="f-hasta" type="date"></label>
+      <button type="submit">Filtrar</button>
+      <button type="button" id="f-limpiar">Limpiar</button>
+    </form>
+    <p id="resumen" class="ayuda"></p>
+    <div class="tabla-caja">
+      <table>
+        <thead><tr><th>Fecha</th><th>Parcela</th><th>Dispositivo</th><th>Resultado</th><th>Confianza</th><th>Modelo</th></tr></thead>
+        <tbody id="filas"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>
