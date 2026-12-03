@@ -2,7 +2,7 @@
 
 Proyecto Integrador · Programación para Inteligencia Artificial (Unidad 5) · TecNM – Instituto Tecnológico de Ciudad Valles · agosto–diciembre 2026
 
-**Integrantes:** Sandra Guadalupe Hernández Nieto · Gabriel Fernandez Mar
+**Integrantes:** Sandra Guadalupe Hernández Nieto - Gabriel Fernandez Mar
 **Notebook en Colab:** https://colab.research.google.com/drive/1lZRYpgwb3uXZrw52qgLrZWBG31RsR4zY?usp=sharing
 
 
@@ -116,11 +116,4 @@ pytest tests api/tests -q
 | 2 | Claude, Claude Sonnet 5.5, 26/11/2026 | API y APK | Ayuda para levantar el servidor en docker | Se solicitó ayuda para generar el apk de la aplicación así como para hacer la conexión con el API | ≈ 8% | Se validó que todo funcionara correctamente y no suplantara el funcionamiento esperado |
 | 3 | Gemini 3.5 Flash (El incluido en Google Colab), 26/11/2026 | Datos | Extraer datos de prueba | Se pidió ayuda para generar un bloque de código en el notebook para descargar los modelos y los archivos json | ≈ 7% | Se revisó que se hayan extraído de manera correcta los archivos solicitados al agente |
 
-## 6. Contribuciones
-
-| Integrante | Partes | Commits |
-|---|---|---|
-| Sandra Guadalupe Hernández Nieto | [COMPLETAR] | [COMPLETAR] |
-| Gabriel Fernandez Mar | [COMPLETAR] | [COMPLETAR] |
-
-Datos: *Corn or Maize Leaf Disease Dataset* (Kaggle, `smaranjitghose`). Licencia: [COMPLETAR según la página del conjunto].
+Datos: *Corn or Maize Leaf Disease Dataset* (Kaggle, `smaranjitghose`)
