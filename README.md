@@ -110,7 +110,7 @@ pytest tests api/tests -q
 
 ## 5. Declaración de uso de herramientas de IA
 
-[COMPLETAR por cada integrante, con sus palabras. Debe decir: qué herramienta se usó (Claude), para qué partes (por ejemplo, estructura de `src/`, API, Dockerfile, plantilla del notebook), qué se aceptó tal cual, qué se modificó o rechazó, y cómo verificaron que funciona (ejecutaron el notebook en Colab, construyeron la imagen, probaron con fotos de campo). Debe coincidir con la declaración del notebook y del informe.]
+Claude),  plantilla del notebook, qué se aceptó tal cual, qué se modificó o rechazó, y cómo verificaron que funciona (ejecutaron el notebook en Colab, construyeron la imagen, probaron con fotos de campo). Debe coincidir con la declaración del notebook y del informe.]
 
 ## 6. Contribuciones
 
