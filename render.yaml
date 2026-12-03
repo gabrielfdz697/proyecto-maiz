@@ -3,6 +3,6 @@ services:
     name: proyecto-maiz 
     runtime: docker #se construye con el dockerfile del repo
     plan: free
-    dockerfilePath: ./dockerfile
+    dockerfilePath: ./Dockerfile
     healthCheckPath: /health
     autoDeploy: true
