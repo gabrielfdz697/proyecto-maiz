@@ -1,0 +1,30 @@
+{
+  "conjunto": "corn-or-maize-leaf-disease",
+  "nombre": "clasificador-maiz",
+  "version": "1.0",
+  "clases": [
+    "Blight",
+    "Common_Rust",
+    "Gray_Leaf_Spot",
+    "Healthy"
+  ],
+  "tam_imagen": [
+    224,
+    224
+  ],
+  "canales": 3,
+  "orden_canales": "RGB",
+  "tipo_entrada": "float32",
+  "rango_entrada": "0-255",
+  "normalizacion": "ninguna: el modelo normaliza por dentro (los píxeles entran en 0-255)",
+  "redimensionado": "recorte central cuadrado y luego tf.image.resize bilineal sin antialias",
+  "salida": "probabilidades softmax por clase",
+  "umbral": 0.59,
+  "modelo_final": "mobilenetv3",
+  "exactitud_prueba": 0.9522,
+  "f1_macro_prueba": 0.9386,
+  "archivos": {
+    "sin_cuantizar": "modelo.tflite",
+    "cuantizado": "modelo_q.tflite"
+  }
+}

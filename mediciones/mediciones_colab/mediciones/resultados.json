@@ -1,0 +1,212 @@
+{
+  "cfg": {
+    "tam_cnn": 128,
+    "tam_transfer": 224,
+    "batch": 32,
+    "lr_cnn": 0.001,
+    "epocas_cnn": 15,
+    "epocas_cabeza": 8,
+    "epocas_ajuste": 25,
+    "lr_cabeza": 0.001,
+    "lr_ajuste": 1e-05,
+    "descongelar": 60,
+    "suavizado": 0.1,
+    "paciencia": 6
+  },
+  "entorno": {
+    "tensorflow": "2.21.0",
+    "keras": "3.13.2",
+    "torch": "2.14.1+cu130",
+    "sklearn": "1.6.1",
+    "gpu": "Tesla T4"
+  },
+  "datos": {
+    "corruptas": 0,
+    "duplicadas": 2,
+    "utiles": 4186,
+    "por_clase": {
+      "Blight": 1146,
+      "Common_Rust": 1306,
+      "Gray_Leaf_Spot": 572,
+      "Healthy": 1162
+    }
+  },
+  "tiempos_epoca": [
+    {
+      "biblioteca": "Keras",
+      "dispositivo": "CPU",
+      "época 1 (s)": 60.1,
+      "mediana siguientes (s)": 65.4
+    },
+    {
+      "biblioteca": "PyTorch",
+      "dispositivo": "CPU",
+      "época 1 (s)": 21.13,
+      "mediana siguientes (s)": 18.15
+    },
+    {
+      "biblioteca": "Keras",
+      "dispositivo": "GPU",
+      "época 1 (s)": 6.93,
+      "mediana siguientes (s)": 1.26
+    },
+    {
+      "biblioteca": "PyTorch",
+      "dispositivo": "GPU",
+      "época 1 (s)": 0.89,
+      "mediana siguientes (s)": 0.9
+    }
+  ],
+  "fase3": {
+    "CNN base (Keras)": {
+      "exactitud": 0.8757961783439491,
+      "f1_macro": 0.8485265877045539
+    },
+    "CNN base (PyTorch)": {
+      "exactitud": 0.839171974522293,
+      "f1_macro": 0.7332942268938188
+    },
+    "sklearn: histograma + Random Forest": {
+      "exactitud": 0.8471337579617835,
+      "f1_macro": 0.7802997763294341,
+      "seg_entrenamiento": 8.895544019999988
+    },
+    "sklearn: 32x32 + SVM (RBF)": {
+      "exactitud": 0.8471337579617835,
+      "f1_macro": 0.8062206290748328,
+      "seg_entrenamiento": 42.44597059099988
+    }
+  },
+  "tabla_modelos": [
+    {
+      "modelo": "CNN base (Keras)",
+      "exactitud": 0.8757961783,
+      "F1-macro": 0.8485265877,
+      "parámetros": 97956,
+      "tamaño (MB)": 0.433407,
+      "CPU 1ª (ms)": 43.8356550003,
+      "CPU mediana (ms)": 17.1919369996,
+      "GPU 1ª (ms)": 420.9637610002,
+      "GPU mediana (ms)": 11.6027670001
+    },
+    {
+      "modelo": "CNN base (PyTorch)",
+      "exactitud": 0.8391719745,
+      "F1-macro": 0.7332942269,
+      "parámetros": 97956,
+      "tamaño (MB)": 0.396373,
+      "CPU 1ª (ms)": 10.010258,
+      "CPU mediana (ms)": 2.4870464999,
+      "GPU 1ª (ms)": 11.1852319997,
+      "GPU mediana (ms)": 0.7652729996
+    },
+    {
+      "modelo": "scikit-learn (histograma + RF)",
+      "exactitud": 0.847133758,
+      "F1-macro": 0.7802997763,
+      "parámetros": "n/a",
+      "tamaño (MB)": 17.67941,
+      "CPU 1ª (ms)": 78.6348689999,
+      "CPU mediana (ms)": 77.3895084994,
+      "GPU 1ª (ms)": null,
+      "GPU mediana (ms)": null
+    },
+    {
+      "modelo": "Transferencia mobilenetv2",
+      "exactitud": 0.9442675159,
+      "F1-macro": 0.9283724773,
+      "parámetros": 2263108,
+      "tamaño (MB)": 9.63623,
+      "CPU 1ª (ms)": 286.031183,
+      "CPU mediana (ms)": 249.0465749997,
+      "GPU 1ª (ms)": 325.118969,
+      "GPU mediana (ms)": 152.8238999999
+    },
+    {
+      "modelo": "Transferencia mobilenetv3",
+      "exactitud": 0.9522292994,
+      "F1-macro": 0.9385753514,
+      "parámetros": 3000196,
+      "tamaño (MB)": 12.680717,
+      "CPU 1ª (ms)": 278.869576,
+      "CPU mediana (ms)": 275.1837999999,
+      "GPU 1ª (ms)": 232.5300499997,
+      "GPU mediana (ms)": 192.5553055003
+    }
+  ],
+  "modelo_final": "mobilenetv3",
+  "verificacion_tflite": [
+    {
+      "modelo": "modelo Keras original",
+      "tamano_mb": 12.680717,
+      "exactitud": 0.9522292994,
+      "f1_macro": 0.9385753514,
+      "misma_clase_%": 100.0,
+      "dif_max_prob": 0.0
+    },
+    {
+      "modelo": "modelo.tflite",
+      "tamano_mb": 11.937552,
+      "exactitud": 0.9522292994,
+      "f1_macro": 0.9385753514,
+      "misma_clase_%": 100.0,
+      "dif_max_prob": 3.7551e-06
+    },
+    {
+      "modelo": "modelo_q.tflite",
+      "tamano_mb": 3.311432,
+      "exactitud": 0.949044586,
+      "f1_macro": 0.935832195,
+      "misma_clase_%": 98.8853503185,
+      "dif_max_prob": 0.202707082
+    },
+    {
+      "modelo": "modelo_fp16.tflite",
+      "tamano_mb": 6.050916,
+      "exactitud": 0.9522292994,
+      "f1_macro": 0.9385753514,
+      "misma_clase_%": 100.0,
+      "dif_max_prob": 0.0150695443
+    },
+    {
+      "modelo": "modelo_int8.tflite",
+      "tamano_mb": 3.520976,
+      "exactitud": 0.7914012739,
+      "f1_macro": 0.7287322394,
+      "misma_clase_%": 79.6178343949,
+      "dif_max_prob": 0.8461104631
+    }
+  ],
+  "latencia_tflite": [
+    {
+      "index": "modelo.tflite",
+      "1 hilo(s) 1ª (ms)": 20.272875,
+      "1 hilo(s) mediana (ms)": 18.2430750001
+    },
+    {
+      "index": "modelo_q.tflite",
+      "1 hilo(s) 1ª (ms)": 22.2697500003,
+      "1 hilo(s) mediana (ms)": 19.6496085
+    },
+    {
+      "index": "modelo_fp16.tflite",
+      "1 hilo(s) 1ª (ms)": 23.2789849997,
+      "1 hilo(s) mediana (ms)": 18.7365574998
+    },
+    {
+      "index": "modelo_int8.tflite",
+      "1 hilo(s) 1ª (ms)": 34.2387720002,
+      "1 hilo(s) mediana (ms)": 32.5131464997
+    }
+  ],
+  "umbral": {
+    "valor": 0.59,
+    "exactitud_min": 0.97,
+    "respondidas_min": 85.0,
+    "prueba": {
+      "respondidas_%": 94.10828025477707,
+      "exactitud": 0.9746192893401016
+    }
+  },
+  "dif_preproceso_max": 0.0
+}

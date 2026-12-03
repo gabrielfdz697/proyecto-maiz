@@ -110,7 +110,11 @@ pytest tests api/tests -q
 
 ## 5. Declaración de uso de herramientas de IA
 
-Claude),  plantilla del notebook, qué se aceptó tal cual, qué se modificó o rechazó, y cómo verificaron que funciona (ejecutaron el notebook en Colab, construyeron la imagen, probaron con fotos de campo). Debe coincidir con la declaración del notebook y del informe.]
+| # | Herramienta, modelo, versión y fecha | Sección | Tipo de uso | Qué se pidió y para qué | % aprox. | Cómo se verificó y qué se cambió |
+| :--- | :--- | :--- | :--- | :--- | :---: | :--- |
+| 1 | Claude, Claude Sonnet 5.5, 24/11/2026 | Creación de la página Web | Diseño y funciones | Se pidió ayuda para realizar un diseño o interfaz para la página web así como para implementar los botones con las funciones necesarias | ≈ 10% | Se revisó el diseño y que los botones funcionaran correctamente |
+| 2 | Claude, Claude Sonnet 5.5, 26/11/2026 | API y APK | Ayuda para levantar el servidor en docker | Se solicitó ayuda para generar el apk de la aplicación así como para hacer la conexión con el API | ≈ 8% | Se validó que todo funcionara correctamente y no suplantara el funcionamiento esperado |
+| 3 | Gemini 3.5 Flash (El incluido en Google Colab), 26/11/2026 | Datos | Extraer datos de prueba | Se pidió ayuda para generar un bloque de código en el notebook para descargar los modelos y los archivos json | ≈ 7% | Se revisó que se hayan extraído de manera correcta los archivos solicitados al agente |
 
 ## 6. Contribuciones
 

@@ -1,0 +1,5 @@
+biblioteca,dispositivo,época 1 (s),mediana siguientes (s)
+Keras,CPU,60.1,65.4
+PyTorch,CPU,21.13,18.15
+Keras,GPU,6.93,1.26
+PyTorch,GPU,0.89,0.9
