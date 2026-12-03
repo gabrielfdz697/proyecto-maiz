@@ -1,0 +1,8 @@
+services: 
+  - type: web # servicio web que recibe peticiones HTTP
+    name: proyecto-maiz 
+    runtime: docker #se construye con el dockerfile del repo
+    plan: free
+    dockerfilePath: ./dockerfile
+    healthCheckPath: /health
+    autoDeploy: true
