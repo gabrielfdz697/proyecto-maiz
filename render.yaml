@@ -2,6 +2,6 @@ services:
   - type: web
     name: proyecto-maiz-static
     runtime: static
-    buildCommand: "" # ejemplo: npm run build
-    staticPublishPath: ./dist # cambia a tu carpeta estática real, ej. ./src o ./docs
+    buildCommand: ""
+    staticPublishPath: ./api/app/static
     autoDeploy: true
