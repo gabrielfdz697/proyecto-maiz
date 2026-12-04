@@ -1,4 +1,6 @@
 "use strict";
+const API_BASE = "https://proyecto-maiz-api.onrender.com";
+
 const $ = (id) => document.getElementById(id);
 const NOMBRES = {Blight: "Tizón foliar", Common_Rust: "Roya común", Gray_Leaf_Spot: "Mancha gris", Healthy: "Sana"};
 const nombre = (c) => NOMBRES[c] || c;
@@ -25,7 +27,7 @@ function el(tag, texto, clase) {              // textContent siempre: los datos 
 
 async function estado() {
   try {
-    const r = await (await fetch("/salud")).json();
+    const r = await (await fetch(`${API_BASE}/salud`)).json();
     $("estado").textContent = `● en línea · ${r.modelo} · umbral ${r.umbral}`;
   } catch { $("estado").textContent = "● sin conexión"; }
 }
@@ -43,7 +45,7 @@ $("archivo").addEventListener("change", async (ev) => {
   datos.append("imagen", f);
   const t0 = performance.now();
   try {
-    const resp = await fetch("/predecir", {method: "POST", body: datos});
+    const resp = await fetch(`${API_BASE}/predecir`, {method: "POST", body: datos});
     const r = await resp.json();
     if (!resp.ok) throw new Error(r.detail || "Error del servidor");
     const ms = Math.round(performance.now() - t0);
@@ -76,7 +78,7 @@ async function cargarHistorial() {
   if ($("f-hasta").value) q.set("hasta", $("f-hasta").value);
   const cuerpo = $("filas");
   try {
-    const r = await (await fetch("/resultados?" + q)).json();
+    const r = await (await fetch(`${API_BASE}/resultados?` + q)).json();
     const sel = $("f-parcela"), actual = sel.value;
     sel.replaceChildren(new Option("Todas", ""), ...r.parcelas.map((p) => new Option(p, p)));
     sel.value = actual;
