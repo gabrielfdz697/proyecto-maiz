@@ -14,6 +14,7 @@ from datetime import datetime
 from pathlib import Path
 
 from fastapi import FastAPI, File, HTTPException, Query, UploadFile
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field, field_validator
@@ -25,6 +26,20 @@ VERSION = "1.0.0"
 MAX_BYTES = 10 * 1024 * 1024
 RAIZ = Path(__file__).resolve().parent
 ESTATICOS = RAIZ / "static"
+ORIGENES_DEFECTO = [
+    "https://proyecto-maiz-static.onrender.com",
+    "http://localhost:8000",
+    "http://127.0.0.1:8000",
+]
+
+
+def _obtener_origenes_cors() -> list[str]:
+    raw = os.getenv("CORS_ORIGINS", "").strip()
+    if not raw:
+        return ORIGENES_DEFECTO
+    if raw == "*":
+        return ["*"]
+    return [origen.strip() for origen in raw.split(",") if origen.strip()]
 
 
 class Resultado(BaseModel):
@@ -61,6 +76,15 @@ def crear_app(carpeta_modelos: str | None = None, archivo_modelo: str | None = N
         yield
 
     app = FastAPI(title="Diagnóstico de hojas de maíz", version=VERSION, lifespan=vida)
+
+    origenes = _obtener_origenes_cors()
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=origenes,
+        allow_credentials=origenes != ["*"],
+        allow_methods=["*"],
+        allow_headers=["*"],
+    )
 
     @app.get("/salud")
     def salud():
