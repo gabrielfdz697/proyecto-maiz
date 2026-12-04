@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <!-- hojas -->
+    <path android:fillColor="@color/icono_hoja"
+        android:pathData="M54,82 C36,80 28,62 32,42 C39,53 46,64 54,77 Z" />
+    <path android:fillColor="@color/icono_hoja"
+        android:pathData="M54,82 C72,80 80,62 76,42 C69,53 62,64 54,77 Z" />
+    <!-- mazorca -->
+    <path android:fillColor="@color/icono_grano"
+        android:pathData="M54,24 C65,24 69,39 69,51 C69,64 63,74 54,77 C45,74 39,64 39,51 C39,39 43,24 54,24 Z" />
+    <!-- granos (arriba y abajo de la cara) -->
+    <path android:strokeColor="#D9822B" android:strokeWidth="1.4"
+        android:pathData="M54,27 L54,37 M47,31 L47,38 M61,31 L61,38 M45,37 L63,37 M54,67 L54,75 M47,66 L47,71 M61,66 L61,71 M44,66 L64,66" />
+    <!-- mejillas -->
+    <path android:fillColor="#F29A7A" android:fillAlpha="0.8"
+        android:pathData="M42.2,53 a2.8,2.8 0 1,0 5.6,0 a2.8,2.8 0 1,0 -5.6,0 M60.2,53 a2.8,2.8 0 1,0 5.6,0 a2.8,2.8 0 1,0 -5.6,0" />
+    <!-- ojos -->
+    <path android:fillColor="#1B2A20"
+        android:pathData="M45.4,46 a2.6,2.6 0 1,0 5.2,0 a2.6,2.6 0 1,0 -5.2,0 M57.4,46 a2.6,2.6 0 1,0 5.2,0 a2.6,2.6 0 1,0 -5.2,0" />
+    <!-- brillo de los ojos -->
+    <path android:fillColor="#FFFFFF"
+        android:pathData="M47.1,45 a0.9,0.9 0 1,0 1.8,0 a0.9,0.9 0 1,0 -1.8,0 M59.1,45 a0.9,0.9 0 1,0 1.8,0 a0.9,0.9 0 1,0 -1.8,0" />
+    <!-- sonrisa -->
+    <path android:strokeColor="#1B2A20" android:strokeWidth="1.6" android:strokeLineCap="round"
+        android:pathData="M49.5,54 Q54,60 58.5,54" />
+</vector>

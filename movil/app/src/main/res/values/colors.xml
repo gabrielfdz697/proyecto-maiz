@@ -1,0 +1,16 @@
+<resources>
+    <color name="primario">#2F6B3A</color>
+    <color name="primario_oscuro">#1F4A28</color>
+    <color name="acento">#D9822B</color>
+    <color name="fondo">#F4F1E8</color>
+    <color name="boton">#2F6B3A</color>
+    <color name="texto">#1B2A20</color>
+    <color name="gris">#5D6B61</color>
+    <color name="borde">#D8D3C4</color>
+    <color name="sana">#2F6B3A</color>
+    <color name="enfermedad">#B5421F</color>
+    <color name="dudoso">#7A7A7A</color>
+    <color name="blanco">#FFFFFF</color>
+    <color name="icono_hoja">#9BD07A</color>
+    <color name="icono_grano">#F2B632</color>
+</resources>
