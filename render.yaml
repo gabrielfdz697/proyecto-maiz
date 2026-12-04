@@ -5,3 +5,11 @@ services:
     buildCommand: ""
     staticPublishPath: ./api/app/static
     autoDeploy: true
+
+  - type: web
+    name: proyecto-maiz-api
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /salud
+    plan: free
+    autoDeploy: true
