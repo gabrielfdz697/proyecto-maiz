@@ -19,6 +19,9 @@
 <main>
   <section id="vista-diag">
     <p class="ayuda">Suba o tome una foto de una hoja. El modelo apoya el diagnóstico, no sustituye la revisión de un técnico agrícola.</p>
+    <label class="parcela">Parcela o lote (opcional, sin nombres de personas)
+      <input id="parcela" type="text" maxlength="60" placeholder="Lote 3" autocomplete="off">
+    </label>
     <label class="subir">
       <input id="archivo" type="file" accept="image/*">
       <span>Elegir o tomar una foto</span>
@@ -28,6 +31,10 @@
       <div id="resultado" class="resultado" aria-live="polite"></div>
     </div>
     <div id="error" class="error" role="alert" hidden></div>
+    <div class="sinc">
+      <button id="btn-sinc" type="button">Sincronizar</button>
+      <span id="sinc-estado" class="sinc-estado" aria-live="polite"></span>
+    </div>
   </section>
 
   <section id="vista-hist" hidden>

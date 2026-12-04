@@ -34,3 +34,9 @@ table{border-collapse:collapse;width:100%;font-size:.92rem}
 th,td{padding:.5rem .7rem;text-align:left;border-bottom:1px solid #e8efe6;white-space:nowrap}
 th{background:var(--claro);position:sticky;top:0}
 td.nc{color:var(--alerta);font-weight:600}
+.parcela{display:flex;flex-direction:column;gap:.25rem;font-size:.9rem;font-weight:600;max-width:420px;margin:.5rem 0}
+.parcela input{font:inherit;font-weight:400;padding:.5rem .7rem;border:1px solid var(--borde);border-radius:6px;background:#fff}
+.sinc{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem;margin-top:1.25rem}
+.sinc button{font:inherit;font-weight:600;padding:.65rem 1.2rem;border-radius:8px;border:0;background:#e0a526;color:var(--texto);cursor:pointer}
+.sinc button:disabled{opacity:.6;cursor:wait}
+.sinc-estado{font-size:.9rem;color:#4b5d4e}
